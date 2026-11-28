@@ -1,0 +1,31 @@
+name: dentsim_ai
+description: DentSim AI - scenario-based clinical decision and pressure training platform for dental students.
+publish_to: "none"
+version: 1.1.0+2
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+  shared_preferences: ^2.2.3
+  fl_chart: ^0.68.0
+  http: ^1.2.1
+  google_fonts: ^6.2.1
+  webview_flutter: ^4.14.1
+  webview_flutter_android: ^4.14.1
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/3d/
+    - assets/3d/index.html
+    - assets/3d/three.min.js
+    - assets/3d/OrbitControls.js
+    - assets/3d/GLTFLoader.js
+    - assets/models/
+    - assets/models/mandibular_first_molar.glb
+    - assets/models/molar.glb
