@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+  <link rel="icon" href="data:,">
   <title>DentSim AI - 3D Dental Operatory</title>
   <style>
     * {
@@ -5036,10 +5037,10 @@
     surgicalLight.shadow.mapSize.height = 1024;
     surgicalLight.shadow.camera.near = 0.5;
     surgicalLight.shadow.camera.far = 14;
-    surgicalLight.shadow.camera.left = -2.2;
-    surgicalLight.shadow.camera.right = 2.2;
-    surgicalLight.shadow.camera.top = 2.2;
-    surgicalLight.shadow.camera.bottom = -2.2;
+    surgicalLight.shadow.camera.left = -2.6;
+    surgicalLight.shadow.camera.right = 2.6;
+    surgicalLight.shadow.camera.top = 2.6;
+    surgicalLight.shadow.camera.bottom = -2.6;
     surgicalLight.shadow.bias = -0.0006;
     scene.add(surgicalLight);
 
@@ -5054,26 +5055,26 @@
     scene.add(warmKeyLight);
 
     // --- DENTAL LAB TURNTABLE & CONTACT SHADOWS ---
-    const turntableGeo = new THREE.CylinderGeometry(1.75, 1.90, 0.12, 64);
+    const turntableGeo = new THREE.CylinderGeometry(1.78, 1.94, 0.12, 64);
     const turntableMat = new THREE.MeshStandardMaterial({
-      color: 0x0B1C30,
-      roughness: 0.65,
-      metalness: 0.18
+      color: 0x060E18,
+      roughness: 0.88,
+      metalness: 0.06
     });
     const turntable = new THREE.Mesh(turntableGeo, turntableMat);
     turntable.position.y = -1.48;
     turntable.receiveShadow = true;
     scene.add(turntable);
 
-    const ringGeo = new THREE.RingGeometry(1.18, 1.21, 64);
-    const ringMat = new THREE.MeshBasicMaterial({ color: 0x1B546E, side: THREE.DoubleSide });
+    const ringGeo = new THREE.RingGeometry(1.22, 1.25, 64);
+    const ringMat = new THREE.MeshBasicMaterial({ color: 0x1D6582, side: THREE.DoubleSide });
     const ringMesh = new THREE.Mesh(ringGeo, ringMat);
     ringMesh.rotation.x = -Math.PI / 2;
     ringMesh.position.y = -1.418;
     scene.add(ringMesh);
 
-    const shadowPlaneGeo = new THREE.CircleGeometry(1.70, 48);
-    const shadowPlaneMat = new THREE.ShadowMaterial({ opacity: 0.45 });
+    const shadowPlaneGeo = new THREE.CircleGeometry(1.76, 48);
+    const shadowPlaneMat = new THREE.ShadowMaterial({ opacity: 0.55 });
     const shadowPlane = new THREE.Mesh(shadowPlaneGeo, shadowPlaneMat);
     shadowPlane.rotation.x = -Math.PI / 2;
     shadowPlane.position.y = -1.416;
@@ -5135,12 +5136,12 @@
             '#include <map_fragment>',
             `#include <map_fragment>
             if (vDentinMix > 0.001) {
-              vec3 dentinColor = vec3(0.84, 0.62, 0.27);
-              vec3 pulpColor = vec3(0.76, 0.20, 0.22);
+              vec3 dentinColor = vec3(0.80, 0.54, 0.20);
+              vec3 pulpColor = vec3(0.74, 0.18, 0.20);
               float dMix = clamp(vDentinMix, 0.0, 1.0);
               float pMix = clamp(vDentinMix - 1.0, 0.0, 1.0);
               vec3 prepColor = mix(dentinColor, pulpColor, pMix);
-              diffuseColor.rgb = mix(diffuseColor.rgb, prepColor, dMix * 0.92);
+              diffuseColor.rgb = mix(diffuseColor.rgb, prepColor, dMix * 0.94);
             }`
           )
           .replace(
@@ -5385,14 +5386,14 @@
     burSpindle.position.y = -0.14;
     headGroup.add(burSpindle);
 
-    const burShaftGeo = new THREE.CylinderGeometry(0.020, 0.020, 0.30, 16);
+    const burShaftGeo = new THREE.CylinderGeometry(0.018, 0.018, 0.44, 16);
     const burShaftMesh = new THREE.Mesh(burShaftGeo, burCarbideMat);
-    burShaftMesh.position.y = -0.13;
+    burShaftMesh.position.y = -0.20;
     burSpindle.add(burShaftMesh);
 
     // Exact tip marker used for world-space alignment onto hit.point
     const burTipMarker = new THREE.Object3D();
-    burTipMarker.position.set(0, -0.31, 0);
+    burTipMarker.position.set(0, -0.46, 0);
     burSpindle.add(burTipMarker);
 
     const burHeads = {
@@ -5405,29 +5406,29 @@
 
     // 1. Round Bur (#4 Carbide)
     burHeads['Round bur'] = new THREE.Mesh(new THREE.SphereGeometry(0.062, 16, 16), burCarbideMat);
-    burHeads['Round bur'].position.y = -0.27;
+    burHeads['Round bur'].position.y = -0.42;
     burSpindle.add(burHeads['Round bur']);
 
     // 2. Straight Fissure Bur (#557)
     burHeads['Fissure bur'] = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.16, 16), burCarbideMat);
-    burHeads['Fissure bur'].position.y = -0.26;
+    burHeads['Fissure bur'].position.y = -0.41;
     burHeads['Fissure bur'].visible = false;
     burSpindle.add(burHeads['Fissure bur']);
 
     // 3. Inverted Cone Bur (#33.5)
     burHeads['Inverted cone'] = new THREE.Mesh(new THREE.ConeGeometry(0.062, 0.12, 16), burCarbideMat);
     burHeads['Inverted cone'].rotation.x = Math.PI;
-    burHeads['Inverted cone'].position.y = -0.27;
+    burHeads['Inverted cone'].position.y = -0.42;
     burHeads['Inverted cone'].visible = false;
     burSpindle.add(burHeads['Inverted cone']);
 
     // 4. Explorer Probe (Tactile shepherd's hook - Non-cutting diagnostic probe)
     const explorerGroup = new THREE.Group();
-    const probeMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.020, 0.22, 12), burCarbideMat);
-    probeMesh.position.y = -0.14;
+    const probeMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.020, 0.34, 12), burCarbideMat);
+    probeMesh.position.y = -0.20;
     explorerGroup.add(probeMesh);
     const hookMesh = new THREE.Mesh(new THREE.TorusGeometry(0.052, 0.010, 8, 16, Math.PI * 0.75), burCarbideMat);
-    hookMesh.position.set(0.04, -0.26, 0);
+    hookMesh.position.set(0.04, -0.40, 0);
     hookMesh.rotation.z = Math.PI / 4;
     explorerGroup.add(hookMesh);
     burHeads['Explorer'] = explorerGroup;
@@ -5436,7 +5437,7 @@
 
     // 5. Diamond Bur
     burHeads['Diamond bur'] = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.16, 16), burDiamondMat);
-    burHeads['Diamond bur'].position.y = -0.26;
+    burHeads['Diamond bur'].position.y = -0.41;
     burHeads['Diamond bur'].visible = false;
     burSpindle.add(burHeads['Diamond bur']);
 
